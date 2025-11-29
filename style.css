@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    background: #000000;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calculator-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calculator {
+    background: #000000;
+    border-radius: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.display {
+    background: #000000;
+    padding: 30px 20px 20px 20px;
+    margin-bottom: 10px;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.previous-operand {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.5rem;
+    min-height: 1.8rem;
+    font-weight: 300;
+}
+
+.current-operand {
+    color: #ffffff;
+    font-size: 5rem;
+    font-weight: 200;
+    min-height: 5.5rem;
+    line-height: 1;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 0 12px 12px 12px;
+    width: 100%;
+}
+
+.btn {
+    padding: 0;
+    height: 85px;
+    width: 100%;
+    font-size: 2rem;
+    font-weight: 400;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    margin: 0;
+}
+
+.btn:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+}
+
+.btn-number {
+    background: #333333;
+}
+
+.btn-number:hover {
+    background: #4d4d4d;
+}
+
+.btn-number:active {
+    background: #4d4d4d;
+}
+
+.btn-operator {
+    background: #ff9500;
+    font-size: 2.2rem;
+}
+
+.btn-operator:hover {
+    background: #ffad33;
+}
+
+.btn-operator:active {
+    background: #ffad33;
+}
+
+.btn-clear,
+.btn-delete {
+    background: #a6a6a6;
+    color: #000000;
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.btn-clear:hover,
+.btn-delete:hover {
+    background: #bfbfbf;
+}
+
+.btn-clear:active,
+.btn-delete:active {
+    background: #bfbfbf;
+}
+
+.btn-equals {
+    background: #ff9500;
+    grid-column: span 1;
+    font-size: 2.2rem;
+}
+
+.btn-equals:hover {
+    background: #ffad33;
+}
+
+.btn-equals:active {
+    background: #ffad33;
+}
+
+.btn-zero {
+    grid-column: span 2;
+    border-radius: 42.5px;
+    justify-content: flex-start;
+    padding-left: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .display {
+        padding: 25px 15px 15px 15px;
+        min-height: 120px;
+    }
+
+    .previous-operand {
+        font-size: 1.2rem;
+    }
+
+    .current-operand {
+        font-size: 3.5rem;
+        min-height: 4rem;
+    }
+
+    .btn {
+        height: 75px;
+        font-size: 1.7rem;
+    }
+
+    .btn-operator,
+    .btn-equals {
+        font-size: 1.9rem;
+    }
+
+    .btn-clear,
+    .btn-delete {
+        font-size: 1.5rem;
+    }
+
+    .buttons {
+        gap: 10px;
+    }
+
+    .btn-zero {
+        border-radius: 37.5px;
+        padding-left: 28px;
+    }
+}
+
+@media (max-width: 360px) {
+    .display {
+        padding: 20px 12px 12px 12px;
+        min-height: 100px;
+    }
+
+    .previous-operand {
+        font-size: 1rem;
+    }
+
+    .current-operand {
+        font-size: 2.8rem;
+        min-height: 3.2rem;
+    }
+
+    .btn {
+        height: 65px;
+        font-size: 1.5rem;
+    }
+
+    .btn-operator,
+    .btn-equals {
+        font-size: 1.7rem;
+    }
+
+    .btn-clear,
+    .btn-delete {
+        font-size: 1.3rem;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    .btn-zero {
+        border-radius: 32.5px;
+        padding-left: 24px;
+    }
+}
+
+@media (min-width: 768px) {
+    .calculator-container {
+        max-width: 450px;
+    }
+
+    .btn {
+        height: 95px;
+        font-size: 2.2rem;
+    }
+
+    .btn-operator,
+    .btn-equals {
+        font-size: 2.4rem;
+    }
+
+    .current-operand {
+        font-size: 5.5rem;
+    }
+
+    .btn-zero {
+        border-radius: 47.5px;
+        padding-left: 35px;
+    }
+}
+
